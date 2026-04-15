@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Con Người 80/20 | Ngô Cương</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CON NGƯỜI 80/20 — PREMIUM REDESIGN
+   Palette: Deep Navy × Pareto Gold
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080C18;--bg2:#0D1220;--surface:#111827;--card:#172032;--card2:#1C2840;--card-h:#213050;
+  --accent:#F5A623;--accent2:#FFD166;--accent3:#FF8C00;
+  --accent-bg:rgba(245,166,35,.08);--accent-glow:rgba(245,166,35,.22);
+  --text:#F0EDE8;--text2:#94A3B8;--text3:#4A5568;
+  --green:#10B981;--green-bg:rgba(16,185,129,.09);
+  --red:#F05252;--red-bg:rgba(240,82,82,.09);
+  --blue:#3B82F6;--blue-bg:rgba(59,130,246,.09);
+  --purple:#8B5CF6;--purple-bg:rgba(139,92,246,.09);
+  --border:rgba(245,166,35,.08);--border2:rgba(245,166,35,.18);--border3:rgba(245,166,35,.30);
+  --r:14px;--rs:10px;
+  --sh:0 4px 24px rgba(0,0,0,.40);--sh2:0 12px 48px rgba(0,0,0,.55);
+  --tr:all .26s cubic-bezier(.4,0,.2,1);
+  --font:'Be Vietnam Pro',-apple-system,'Segoe UI',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;letter-spacing:.01em}
+
+/* ===== AMBIENT GLOW ===== */
+body::before{content:'';position:fixed;top:-10%;left:30%;width:700px;height:700px;background:radial-gradient(ellipse,rgba(245,166,35,.05) 0%,transparent 65%);pointer-events:none;z-index:0;animation:pulse 8s ease-in-out infinite}
+body::after{content:'';position:fixed;top:40%;right:-10%;width:500px;height:500px;background:radial-gradient(ellipse,rgba(59,130,246,.04) 0%,transparent 65%);pointer-events:none;z-index:0}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+
+/* ===== HEADER ===== */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(8,12,24,.90);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border2)}
+.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.3}
+.hdr-in{max-width:960px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.25rem;font-weight:900;letter-spacing:-.4px;color:var(--text)}
+.logo b{color:var(--accent);text-shadow:0 0 20px rgba(245,166,35,.4)}
+.logo-sub{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);font-weight:600}
+.hdr-badge{font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:var(--accent-bg);color:var(--accent);border:1px solid var(--border2)}
+
+/* ===== NAV ===== */
+.nav{max-width:960px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex-shrink:0;padding:8px 18px;border:1.5px solid var(--border);border-radius:24px;background:rgba(255,255,255,.02);color:var(--text2);font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--tr);white-space:nowrap}
+.nb:hover{color:var(--accent2);border-color:var(--border2);background:var(--accent-bg)}
+.nb.on{background:linear-gradient(135deg,var(--accent3),var(--accent));color:#0A0E1A;border-color:transparent;font-weight:800;box-shadow:0 4px 20px rgba(245,166,35,.35),0 0 0 1px rgba(245,166,35,.2)}
+
+/* ===== MAIN ===== */
+.mn{max-width:960px;margin:0 auto;padding:24px 24px 120px;position:relative;z-index:1}
+.tp{display:none;animation:fi .32s ease}.tp.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ===== SECTION HEADERS ===== */
+.sh{font-size:1.75rem;font-weight:900;letter-spacing:-.6px;line-height:1.2;margin-bottom:8px;background:linear-gradient(135deg,var(--text) 60%,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ss{font-size:.92rem;color:var(--text2);margin-bottom:24px;line-height:1.75;max-width:640px}
+.sd{height:3px;width:48px;background:linear-gradient(90deg,var(--accent3),var(--accent2));border-radius:2px;margin-bottom:22px;box-shadow:0 0 12px rgba(245,166,35,.4)}
+
+/* ===== CARDS ===== */
+.cd{background:var(--card);border-radius:var(--r);padding:24px;margin-bottom:14px;border:1px solid var(--border);transition:var(--tr);box-shadow:var(--sh);position:relative;overflow:hidden}
+.cd::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,166,35,.03),transparent);pointer-events:none}
+.cd:hover{border-color:var(--border2);background:var(--card2);transform:translateY(-2px);box-shadow:var(--sh2),0 0 0 1px var(--border2)}
+.cd h3{font-size:1rem;font-weight:700;margin-bottom:8px;line-height:1.45;color:var(--text)}
+.cd p{color:var(--text2);font-size:.88rem;line-height:1.75}
+
+/* ===== BADGES ===== */
+.bg-b{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 11px;border-radius:16px}
+.bg-20{background:linear-gradient(135deg,rgba(245,166,35,.15),rgba(255,209,102,.1));color:var(--accent2);border:1px solid rgba(245,166,35,.2)}
+.bg-80{background:rgba(74,85,104,.2);color:var(--text3);border:1px solid rgba(74,85,104,.2)}
+.bg-k{background:var(--green-bg);color:var(--green);border:1px solid rgba(16,185,129,.15)}
+.bg-d{background:var(--red-bg);color:var(--red);border:1px solid rgba(240,82,82,.15)}
+.bg-o{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(59,130,246,.15)}
+
+/* ===== BUTTONS ===== */
+.bt{display:inline-flex;align-items:center;gap:8px;padding:11px 26px;border:none;border-radius:28px;font-size:.85rem;font-weight:700;cursor:pointer;transition:var(--tr);font-family:var(--font);letter-spacing:.02em}
+.bt-a{background:linear-gradient(135deg,var(--accent3),var(--accent),var(--accent2));color:#0A0E1A;box-shadow:0 4px 16px rgba(245,166,35,.25)}
+.bt-a:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,166,35,.40)}
+.bt-d{background:rgba(255,255,255,.04);color:var(--text);border:1.5px solid var(--border2)}.bt-d:hover{border-color:var(--border3);background:var(--accent-bg);color:var(--accent2)}
+.bt-s{padding:8px 18px;font-size:.8rem}
+
+/* ============================================================
+   TAB 1: CĂN TÍNH — Identity
+   ============================================================ */
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+@media(max-width:640px){.id-grid{grid-template-columns:1fr}}
+.id-col{border-radius:var(--r);padding:26px;transition:var(--tr)}
+.id-20{background:linear-gradient(145deg,#1A1A08,#1E1E12,#1A1A08);border:1px solid rgba(245,166,35,.22);box-shadow:inset 0 1px 0 rgba(245,166,35,.08),0 8px 32px rgba(0,0,0,.4)}
+.id-80{background:var(--card);border:1px solid var(--border)}
+.id-col h3{font-size:1rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.id-20 h3{color:var(--accent);text-shadow:0 0 20px rgba(245,166,35,.3)}.id-80 h3{color:var(--text3)}
+.id-col li{list-style:none;padding:10px 0;font-size:.87rem;line-height:1.65;border-bottom:1px solid rgba(255,255,255,.04)}
+.id-col li:last-child{border:none}
+.id-col li b{display:block;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.id-20 li b{color:var(--accent2)}.id-20 li{color:var(--text)}
+.id-80 li b{color:var(--text3)}.id-80 li{color:var(--text3)}
+.aff-box{background:linear-gradient(135deg,rgba(245,166,35,.05),rgba(245,166,35,.02),rgba(59,130,246,.03));border-radius:var(--r);padding:36px;text-align:center;border:1px solid var(--border2);position:relative;overflow:hidden}
+.aff-box::before{content:'"';position:absolute;top:-20px;left:20px;font-size:8rem;color:rgba(245,166,35,.04);font-family:Georgia,serif;line-height:1}
+.aff-box blockquote{font-size:1.2rem;font-weight:700;line-height:1.6;margin-bottom:12px;color:var(--accent2);font-style:italic}
+.aff-box p{color:var(--text3);font-size:.82rem;letter-spacing:.5px}
+
+/* ============================================================
+   TAB 2: INSIGHTS — 20% vs 80%
+   ============================================================ */
+.ins-cat{margin-bottom:28px}
+.ins-cat h4{font-size:.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(226,165,48,.08);font-weight:700}
+.ins-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:600px){.ins-pair{grid-template-columns:1fr}}
+
+/* ============================================================
+   TAB 3: TRI THỨC — 3 Pillars
+   ============================================================ */
+.pls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.pls{grid-template-columns:1fr}}
+.pl{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--card);box-shadow:var(--sh)}
+.pl-h{padding:14px 18px;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1.8px;border-bottom:1px solid var(--border)}
+.pl-h1{background:var(--accent-bg);color:var(--accent)}.pl-h2{background:var(--green-bg);color:var(--green)}.pl-h3{background:var(--blue-bg);color:var(--blue)}
+.ki{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.02);cursor:pointer;transition:var(--tr)}
+.ki:hover{background:rgba(255,255,255,.02)}.ki:last-child{border:none}
+.ki h4{font-size:.88rem;font-weight:700;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between}
+.ki h4 .ar{font-size:.7rem;color:var(--text3);transition:var(--tr)}.ki.op h4 .ar{transform:rotate(90deg);color:var(--accent)}
+.ki .ks{font-size:.8rem;color:var(--text3);line-height:1.5}
+.kd{display:none;margin-top:12px;padding:14px;background:rgba(226,165,48,.03);border-radius:var(--rs);font-size:.84rem;line-height:1.7;border:1px solid rgba(226,165,48,.06)}
+.ki.op .kd{display:block}
+.kd .ke{color:var(--text2);margin-bottom:8px}.kd .kq{color:var(--accent);font-weight:600;font-style:italic}
+
+/* ============================================================
+   TAB 4: CHẨN ĐOÁN
+   ============================================================ */
+.dg-l{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:8px;display:block}
+.dg-t{width:100%;min-height:80px;padding:14px;border:1.5px solid rgba(226,165,48,.1);border-radius:var(--rs);font-family:var(--font);font-size:.88rem;color:var(--text);resize:vertical;outline:none;transition:var(--tr);background:var(--surface);line-height:1.6}
+.dg-t:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.dg-t::placeholder{color:var(--text3)}
+.dg-h{font-size:.72rem;color:var(--text3);margin-top:4px}
+.dg-grp{margin-bottom:18px}
+.dg-sec{margin-bottom:14px}
+.dg-sec h4{font-size:.82rem;font-weight:700;margin-bottom:10px}
+.dg-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--rs);margin:0 6px 6px 0;font-size:.83rem;background:var(--surface);border:1px solid var(--border)}
+.dg-tag-k{border-left:3px solid var(--green)}.dg-tag-d{border-left:3px solid var(--red);text-decoration:line-through;color:var(--text3)}.dg-tag-o{border-left:3px solid var(--blue)}
+
+/* ============================================================
+   TAB 5: HÀNH ĐỘNG
+   ============================================================ */
+.act-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.act-g{grid-template-columns:1fr}}
+.act-col h3{font-size:.9rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ai{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--card);border-radius:var(--rs);margin-bottom:6px;border:1px solid var(--border);transition:var(--tr);cursor:pointer}
+.ai:hover{border-color:var(--border2)}
+.ai.dn{opacity:.45}.ai.dn .at{text-decoration:line-through}
+.ac{width:20px;height:20px;border-radius:50%;border:2px solid var(--text3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--tr);margin-top:2px;font-size:0}
+.ai.dn .ac{background:var(--green);border-color:var(--green)}
+.at{font-size:.84rem;line-height:1.55;color:var(--text2)}
+.atm{font-size:.68rem;color:var(--accent);font-weight:600;margin-top:2px}
+/* Reflect */
+.rf-q{font-size:.95rem;color:var(--accent2);font-style:italic;margin-bottom:14px;padding-left:14px;border-left:3px solid var(--accent);line-height:1.65}
+.rf-act{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.02)}
+.rf-act:last-child{border:none}
+.tg{display:inline-block;font-size:.62rem;padding:2px 8px;border-radius:8px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-left:6px}
+.tg-k{background:var(--green-bg);color:var(--green);border:1px solid rgba(16,185,129,.15)}.tg-d{background:var(--red-bg);color:var(--red);border:1px solid rgba(240,82,82,.15)}.tg-o{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(59,130,246,.15)}
+/* Progress */
+.prg{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--card);border-radius:var(--r);margin-bottom:22px;border:1px solid var(--border)}
+.prg-bar{flex:1;height:8px;background:rgba(245,166,35,.08);border-radius:4px;overflow:hidden}
+.prg-fill{height:100%;background:linear-gradient(90deg,var(--accent3),var(--accent),var(--accent2));border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px rgba(245,166,35,.4)}
+.prg-txt{font-size:.78rem;color:var(--accent);font-weight:700;white-space:nowrap}
+
+/* ============================================================
+   TAB 6: LUYỆN TẬP
+   ============================================================ */
+.tt{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.ttb{padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--tr);color:var(--text2)}
+.ttb:hover{border-color:var(--accent);color:var(--accent)}
+.ttb.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.trp{display:none}.trp.on{display:block}
+/* Decision */
+.ds-box{background:var(--card);border-radius:var(--r);padding:26px;border:1px solid var(--border);box-shadow:var(--sh);margin-bottom:14px}
+.ds-ctx{font-size:.82rem;color:var(--text3);margin-bottom:12px;font-style:italic}
+.ds-q{font-size:1rem;font-weight:700;margin-bottom:16px;line-height:1.5}
+.ds-o{display:block;width:100%;text-align:left;padding:13px 16px;border:1.5px solid var(--border);border-radius:var(--rs);background:var(--surface);color:var(--text2);font-size:.86rem;cursor:pointer;transition:var(--tr);margin-bottom:6px;line-height:1.5;font-family:var(--font)}
+.ds-o:hover{border-color:var(--accent);color:var(--text)}
+.ds-o.c20{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.ds-o.c80{border-color:var(--text3);background:rgba(94,88,78,.08)}
+.ds-o.hl{box-shadow:0 0 0 3px var(--accent-glow)}
+.ds-fb{margin-top:14px;padding:18px;border-radius:var(--rs);font-size:.86rem;line-height:1.7;animation:fi .3s}
+.ds-fb h4{margin-bottom:6px;font-size:.9rem}
+.ds-fb20{background:var(--accent-bg);border-left:3px solid var(--accent)}
+.ds-fb80{background:rgba(94,88,78,.08);border-left:3px solid var(--text3)}
+.ds-nav{display:flex;gap:8px;margin-top:14px}
+/* Quiz */
+.qo{display:block;width:100%;text-align:left;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--rs);background:var(--surface);color:var(--text2);font-size:.86rem;cursor:pointer;transition:var(--tr);margin-bottom:6px;line-height:1.5;font-family:var(--font)}
+.qo:hover{border-color:var(--accent)}.qo.qc{border-color:var(--green);background:var(--green-bg)}.qo.qw{border-color:var(--red);background:var(--red-bg)}
+.qfb{padding:16px;border-radius:var(--rs);margin-top:12px;font-size:.86rem;line-height:1.7}
+/* Flashcard */
+.fcb{perspective:1000px;margin-bottom:14px;cursor:pointer}
+.fci{width:100%;min-height:210px;transition:transform .55s ease;transform-style:preserve-3d;position:relative}
+.fcb.fl .fci{transform:rotateY(180deg)}
+.fcf{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:center}
+.fcfr{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border2)}
+.fcbk{background:linear-gradient(145deg,#141820,#181e2c);border:1px solid var(--accent);transform:rotateY(180deg)}
+.fcl{font-size:.67rem;text-transform:uppercase;letter-spacing:1.8px;font-weight:700;margin-bottom:10px}
+.fcfr .fcl{color:var(--accent)}.fcbk .fcl{color:var(--green)}
+.fcfr p{font-size:.98rem;color:var(--text);line-height:1.7}
+.fcbk p{font-size:.88rem;color:var(--text2);line-height:1.7}
+.fcp{margin-top:10px;color:var(--accent);font-weight:700;font-size:.84rem}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.fc-ct{font-size:.82rem;color:var(--text3);font-weight:600}
+.fc-ht{text-align:center;color:var(--text3);font-size:.72rem;margin-top:6px}
+
+/* ============================================================
+   TAB 7: BẪY TÂM LÝ
+   ============================================================ */
+.mk{border-left:3px solid var(--red)}
+.mk h3{color:var(--red);font-size:.95rem}
+.mk-s{margin-bottom:12px}.mk-s h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:5px;font-weight:700}
+.mk-s h4.mw{color:var(--red)}.mk-s h4.mc{color:var(--text3)}.mk-s h4.mf{color:var(--green)}
+
+/* ============================================================
+   TAB 8: HÔM NAY
+   ============================================================ */
+.dy-hero{background:linear-gradient(160deg,#121A08,#0D1A18,#0A0E1A);border-radius:var(--r);padding:36px 30px;text-align:center;border:1px solid rgba(245,166,35,.15);margin-bottom:20px;position:relative;overflow:hidden}
+.dy-hero::after{content:'';position:absolute;bottom:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(245,166,35,.08),transparent);border-radius:50%}
+.dy-date{font-size:.65rem;text-transform:uppercase;letter-spacing:3px;color:var(--text3);margin-bottom:10px;font-weight:600}
+.dy-hero h2{font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.dy-hero p{color:var(--text2);font-size:.84rem}
+.strk{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px;background:linear-gradient(135deg,var(--card2),var(--card));border-radius:var(--r);margin-bottom:20px;border:1px solid var(--border2);box-shadow:0 0 24px rgba(245,166,35,.06)}
+.strk-n{font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,var(--accent3),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:none}
+.strk-l{font-size:.84rem;color:var(--text2);font-weight:500}
+.dy-cd{background:var(--card);border-radius:var(--r);padding:22px;margin-bottom:14px;border:1px solid var(--border)}
+.dy-cd h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:10px;font-weight:700}
+.dy-in{width:100%;padding:13px 14px;border:1.5px solid rgba(226,165,48,.1);border-radius:var(--rs);font-family:var(--font);font-size:.9rem;outline:none;transition:var(--tr);color:var(--text);background:var(--surface)}
+.dy-in:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.dy-in::placeholder{color:var(--text3)}
+.rf-list{list-style:none;padding:0}
+.rf-li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.02)}
+.rf-li:last-child{border:none}
+.rf-in{flex:1;padding:10px 12px;border:1px solid var(--border);border-radius:var(--rs);font-size:.85rem;font-family:var(--font);outline:none;transition:var(--tr);color:var(--text);background:var(--surface)}
+.rf-in:focus{border-color:var(--red)}
+.rf-n{width:22px;height:22px;border-radius:50%;background:var(--red-bg);color:var(--red);font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dy-vd{text-align:center;padding:22px;background:var(--accent-bg);border-radius:var(--r);margin-top:16px;border:1px solid rgba(226,165,48,.1)}
+.dy-vd p{font-size:.98rem;font-weight:700;color:var(--accent)}
+.dy-q{font-size:.98rem;color:var(--accent2);font-style:italic;line-height:1.65;margin-bottom:14px}
+.jn{width:100%;min-height:100px;padding:14px;border:1.5px solid rgba(226,165,48,.08);border-radius:var(--rs);font-family:var(--font);font-size:.88rem;color:var(--text);resize:vertical;outline:none;transition:var(--tr);background:var(--surface);line-height:1.6}
+.jn:focus{border-color:var(--accent)}
+.sv-msg{color:var(--green);font-size:.75rem;text-align:center;margin-top:6px;opacity:0;transition:opacity .3s}.sv-msg.sh{opacity:1}
+.pe{padding:12px;background:var(--surface);border-radius:var(--rs);margin-bottom:8px;border:1px solid var(--border)}
+.pe-d{font-size:.7rem;color:var(--text3);margin-bottom:3px}
+.pe-t{font-size:.82rem;color:var(--text2);line-height:1.55}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent3),var(--accent));border-radius:3px}
+/* ===== MISC ===== */
+.mk{border-left:3px solid var(--red);border-image:linear-gradient(180deg,var(--red),rgba(240,82,82,.3)) 1}
+.dy-cd{background:var(--card);border-radius:var(--r);padding:22px;margin-bottom:14px;border:1px solid var(--border);transition:var(--tr)}
+.dy-cd:hover{border-color:var(--border2)}
+.dy-cd h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1.8px;color:var(--text3);margin-bottom:12px;font-weight:700}
+@media(max-width:480px){.sh{font-size:1.4rem}.mn{padding:16px 16px 100px}.cd{padding:18px}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div><div class="logo">CON NGƯỜI <b>80/20</b></div><div class="logo-sub">Richard Koch × Ngô Cương</div></div>
+    <div class="hdr-badge">Pareto Premium</div>
+  </div>
+</header>
+<nav class="nav" id="nv"></nav>
+<main class="mn" id="mn"></main>
+
+<script>
+/* ============================================================
+   ENGINE + DATA
+   ============================================================ */
+const SK='p80_';
+const sv=(k,v)=>{try{localStorage.setItem(SK+k,JSON.stringify(v))}catch(e){}};
+const ld=(k,d=null)=>{try{const v=localStorage.getItem(SK+k);return v?JSON.parse(v):d}catch(e){return d}};
+
+const TABS=[
+  {id:'id',l:'Căn Tính'},{id:'ins',l:'Insights'},{id:'know',l:'Tri Thức'},
+  {id:'diag',l:'Chẩn Đoán'},{id:'act',l:'Hành Động'},{id:'train',l:'Luyện Tập'},
+  {id:'trap',l:'Bẫy Tâm Lý'},{id:'day',l:'Hôm Nay'}
+];
+
+let S={
+  tab:'id', acts:ld('acts',{}), daily:ld('daily',{}), strk:ld('strk',{c:0,d:''}),
+  dI:0,dA:false,dC:0, qI:0,qA:false,qC:0, fI:0,fF:false, tSub:'dec'
+};
+
+// ===== IDENTITY DATA =====
+const I20=[
+  {h:'Chọn Lọc Cực Đoan',t:'Nói "không" với 80% cơ hội để nói "có" trọn vẹn với 20% tốt nhất.'},
+  {h:'Tư Duy Đòn Bẩy',t:'Luôn hỏi: "Làm thế nào đạt 10x kết quả với cùng nỗ lực?" — tìm cách khuếch đại, không tăng giờ.'},
+  {h:'Tập Trung Điểm Mạnh',t:'Dành 80% thời gian cho 1-2 kỹ năng vượt trội. Cực giỏi ít thứ > giỏi đều mọi thứ.'},
+  {h:'Kiểm Soát Thời Gian',t:'1 giờ buổi sáng có thể giá trị gấp 5 lần 1 giờ chiều muộn. Chọn KHI NÀO, không chỉ LÀM GÌ.'},
+  {h:'Ít Quan Hệ, Sâu Hơn',t:'3-5 mối quan hệ chiến lược tạo ra nhiều giá trị hơn 500 danh thiếp.'},
+  {h:'Thiết Kế Cuộc Sống',t:'Chủ động định hình từng ngày — không để ngày thiết kế bạn.'}
+];
+const I80=[
+  {h:'Nói "Có" Với Mọi Thứ',t:'Sợ bỏ lỡ nên nhận hết. Dàn trải, mệt mỏi, không đạt đỉnh cao ở đâu.'},
+  {h:'Cần Mẫn Thuần Túy',t:'Tin "chăm chỉ hơn = tốt hơn". Bỏ qua sự thật: phương hướng quan trọng hơn tốc độ.'},
+  {h:'Sửa Chữa Điểm Yếu',t:'Cải thiện điều mình dở → trung bình ở mọi thứ, xuất sắc ở không gì.'},
+  {h:'Bận Rộn = Quan Trọng',t:'Lịch kín, email đầy, họp triền miên — cuối tuần không biết mình đã đạt gì.'},
+  {h:'Quan Hệ Dàn Trải',t:'Quen rộng nhưng không sâu. Khi cần giúp thực sự — không ai đủ gắn kết.'},
+  {h:'Phản Ứng Liên Tục',t:'Sống theo inbox, theo yêu cầu người khác. Mỗi ngày là chuỗi phản ứng vô chủ đích.'}
+];
+const AFF=[
+  'Tôi không cố làm nhiều hơn. Tôi chọn làm ít — nhưng đúng thứ thay đổi cục diện.',
+  'Thời gian của tôi không phải hàng hóa rẻ. Tôi đầu tư nó vào nơi sinh lợi cao nhất.',
+  'Tôi là người thiết kế cuộc đời mình — không phải người chạy theo nó.',
+  'Kết quả nói thay tôi. Tôi không cần bận rộn để chứng minh giá trị.',
+  'Tôi tập trung vào 20% tạo tác động. 80% còn lại — tôi cho phép bản thân buông.'
+];
+
+// ===== INSIGHTS DATA =====
+const INS={
+  'Suy Nghĩ':[
+    {t20:{h:'20%: Suy nghĩ dẫn đến hành động',t:'Suy nghĩ về mục tiêu dài hạn, cải thiện mối quan hệ cốt lõi, kỹ năng tạo đòn bẩy — 20% đáng đầu tư năng lượng tinh thần.'},
+     t80:{h:'80%: Suy nghĩ chạy vòng vòng',t:'Lo lắng lặp lại về chuyện không kiểm soát được, so sánh bản thân, tưởng tượng kịch bản xấu nhất — chiếm đầu óc nhưng không tạo giá trị.'}},
+    {t20:{h:'20%: "Mình có thể làm gì?"',t:'Người 20% không phủ nhận vấn đề. Họ chuyển năng lượng từ lo lắng sang hành động. Bước tiếp theo tốt nhất là gì?'},
+     t80:{h:'80%: "Tại sao lại là mình?"',t:'Tự thương hại, đổ lỗi, giữ sự tức giận cũ — tạo cảm giác bận rộn cảm xúc nhưng không thay đổi thực tế.'}}
+  ],
+  'Cảm Xúc':[
+    {t20:{h:'20%: La bàn nội tâm',t:'Biết ơn, tò mò, niềm vui khi giúp người khác, cảm giác "đúng đường" khi làm điều có ý nghĩa — cảm xúc dẫn lối chính xác nhất.'},
+     t80:{h:'80%: Tiếng ồn cảm xúc',t:'Ghen tị thoáng qua, bực bội chuyện nhỏ, sợ bị đánh giá, cần mọi người thích — vẻ khẩn cấp nhưng không phản ánh giá trị thật.'}},
+  ],
+  'Mối Quan Hệ':[
+    {t20:{h:'20%: 3-5 người thay đổi cuộc đời',t:'Người bạn cảm thấy được là chính mình, được khuyến khích phát triển, được nói thật mà không sợ mất. Bảo vệ bằng mọi giá.'},
+     t80:{h:'80%: Quan hệ xã giao',t:'Phần lớn mối quan hệ không tạo giá trị sâu. Không cần ghét — nhưng đừng đầu tư ngang bằng 20% quan trọng.'}},
+    {t20:{h:'20%: Cho bạn năng lượng',t:'Gặp xong cảm thấy được tiếp sức. Lắng nghe thật, góp ý thật, vui thật khi bạn tiến bộ.'},
+     t80:{h:'80%: Hút năng lượng',t:'Gặp xong kiệt sức, nghi ngờ bản thân, hoặc phải "diễn" để được chấp nhận. Nếu liên tục khiến bạn tệ hơn → giảm bớt.'}}
+  ],
+  'Thời Gian':[
+    {t20:{h:'20%: Thói quen đòn bẩy',t:'Đọc sách chọn lọc, tập thể dục, 15 phút/ngày suy ngẫm, nói chuyện sâu với người quan trọng — ít thời gian, thay đổi chất lượng sống rõ rệt.'},
+     t80:{h:'80%: "Bận rộn" giả tạo',t:'Lướt mạng xã hội, họp không cần thiết, nói chuyện phiếm, làm hài lòng tất cả — tốn nhiều giờ nhưng không đưa bạn đến đâu.'}}
+  ]
+};
+
+// ===== KNOWLEDGE DATA =====
+const KN={
+  thinking:[
+    {t:'Ý Tưởng Đòn Bẩy',s:'Một ý tưởng đúng thay đổi cả thập kỷ. Phần lớn ý tưởng giá trị đến khi bạn KHÔNG bận rộn.',
+     e:'Newton phát hiện lực hấp dẫn lúc nghỉ ở quê. Einstein nghĩ ra Thuyết tương đối khi làm nhân viên văn phòng bằng sáng.',q:'Khi nào lần cuối bạn có thời gian KHÔNG LÀM GÌ đủ lâu để ý tưởng lớn xuất hiện?'},
+    {t:'Chiến Lược Cá Nhân',s:'Bạn cần chiến lược sống rõ ràng như CEO cần chiến lược kinh doanh. Không có chiến lược = cuộc đời trôi theo mặc định.',
+     e:'Warren Buffett giữ 25 mục tiêu — nhưng chỉ tập trung TOP 5, TRÁNH 20 mục tiêu còn lại như tránh kẻ thù.',q:'Bạn có chiến lược sống rõ ràng không, hay đang "tùy cơ ứng biến" mỗi ngày?'},
+    {t:'Cố Vấn',s:'Một người thầy đúng tiết kiệm 5-10 năm mò mẫm. Tìm người đã ở nơi bạn muốn đến.',
+     e:'Oprah coi Maya Angelou là người thay đổi cách bà nhìn bản thân. Không phải khóa học — mà là MỘT người.',q:'Ai là người bạn tin tưởng hỏi ý kiến khi đối mặt quyết định lớn?'}
+  ],
+  action:[
+    {t:'Kỹ Năng Vượt Trội',s:'Chọn 1-2 kỹ năng có thể vào top 10% — rồi dồn hết. Giỏi đều = thua.',
+     e:'Steve Jobs không giỏi lập trình, không giỏi thiết kế phần cứng. Nhưng ông giỏi BẬC NHẤT ở giao điểm công nghệ + thiết kế.',q:'Kỹ năng nào nếu đầu tư thêm 2 giờ/tuần sẽ tạo khác biệt lớn nhất?'},
+    {t:'Loại Bỏ Có Chủ Đích',s:'"Not-to-do list" hiệu quả hơn to-do list. Mỗi ngày hỏi: "Nếu chỉ làm ĐƯỢC 1 việc, việc nào tạo tác động lớn nhất?"',
+     e:'Tim Ferriss thấy danh sách việc CẤM LÀM hiệu quả hơn danh sách việc cần làm gấp nhiều lần.',q:'Bạn loại bỏ được cuộc họp, email, thói quen nào khỏi tuần này mà cuộc sống không đổi?'},
+    {t:'Marketing Bản Thân',s:'Giỏi chưa đủ. Cần đúng người BIẾT bạn giỏi. 50 người có ảnh hưởng biết tên bạn > 10.000 followers.',
+     e:'Không cần 10.000 followers. Cần 50 người trong ngành biết bạn giỏi ở đâu.',q:'5 người quan trọng nhất trong ngành nghe tên bạn — họ nghĩ đến ĐIỀU GÌ?'}
+  ],
+  leverage:[
+    {t:'Quan Hệ Đòn Bẩy',s:'Mối quan hệ đúng mở cánh cửa mà năng lực thuần túy không mở được.',
+     e:'Reid Hoffman: "Mạng lưới quan hệ là đường cao tốc đến cơ hội. Cần ít lối vào chất lượng, không phải nhiều ngõ hẻm."',q:'3 mối quan hệ nào tạo tác động lớn nhất cho sự nghiệp bạn trong 3 năm tới?'},
+    {t:'Vốn & Tài Chính',s:'Tiền là công cụ mua thời gian và tự do. Đầu tư vào tài sản tạo thu nhập thụ động = mua quyền kiểm soát cuộc sống.',
+     e:'"Làm sao tăng THU NHẬP gấp đôi?" = câu hỏi 20%. "Cắt giảm chi tiêu 10%?" = câu hỏi 80%.',q:'Thu nhập bạn đến từ bao nhiêu nguồn? Nếu chỉ 1 — bạn đang chơi trò rủi ro cao nhất.'},
+    {t:'Hệ Thống & Tự Động Hóa',s:'Một hệ thống tốt làm việc 24/7 — bạn thì không. Công nghệ là đòn bẩy mạnh nhất thế kỷ 21.',
+     e:'Email tự động có thể tạo doanh thu trong lúc bạn ngủ. Quy trình rõ ràng giúp nhân viên tự vận hành.',q:'Công việc nào bạn đang làm LẶP ĐI LẶP LẠI có thể biến thành hệ thống?'}
+  ]
+};
+
+// ===== ACTIONS DATA =====
+const QW=[
+  {t:'Viết 1 MỤC TIÊU duy nhất quan trọng nhất tháng này. Dán nơi nhìn thấy mỗi ngày.',m:'3 phút'},
+  {t:'Mở lịch tuần tới — hủy 1 cuộc họp/hẹn không tạo giá trị.',m:'2 phút'},
+  {t:'Gửi tin nhắn cảm ơn chân thành cho 1 người trong "20% quan hệ".',m:'2 phút'},
+  {t:'Xóa 3 app hay lướt vô thức trên điện thoại.',m:'1 phút'},
+  {t:'Đặt time block 2 tiếng sáng mai CHỈ cho công việc #1. Tắt thông báo.',m:'2 phút'},
+  {t:'Viết "Not-To-Do List": 3 việc CAM KẾT KHÔNG LÀM tuần tới.',m:'3 phút'},
+  {t:'Liệt kê 3 người ảnh hưởng tích cực nhất. Lên kế hoạch gặp 1 người tuần này.',m:'3 phút'},
+  {t:'Gọi/nhắn cho 1 người bạn được là chính mình — không cần lý do.',m:'2 phút'}
+];
+const SN=[
+  {t:'Kiểm tra email/tin nhắn liên tục — chuyển sang 2-3 lần/ngày vào giờ cố định.'},
+  {t:'Nói "có" tự động — bắt đầu hỏi "Điều này thuộc 20% ưu tiên của mình không?"'},
+  {t:'Họp không agenda — từ chối hoặc yêu cầu gửi agenda trước.'},
+  {t:'Lướt mạng xã hội khi vừa thức — thay bằng 10 phút lên kế hoạch ngày.'},
+  {t:'So sánh với người khác — chỉ so sánh với mình 3 tháng trước.'},
+  {t:'Multitasking — chuyển sang single-tasking: 1 việc/1 lúc.'},
+  {t:'Hoàn thiện 100% mọi thứ — "đủ tốt 80%" cho 80% việc, "hoàn hảo" cho 20% quan trọng.'},
+  {t:'Giữ mối quan hệ chỉ vì "quen lâu" dù không còn tạo giá trị.'}
+];
+const REFS=[
+  {q:'Trong tuần qua, ai khiến bạn TỐT HƠN sau khi gặp? Ai khiến bạn TỆ HƠN?',
+   a:[{t:'Gửi 1 tin nhắn cảm ơn người thuộc 20%',g:'k'},{t:'Giảm 1 cuộc gặp không cần thiết với người thuộc 80%',g:'d'},{t:'Hỏi: "Mình có đang là 20% của ai đó không?"',g:'o'}]},
+  {q:'24 giờ qua — bao nhiêu phút suy nghĩ có mục đích vs lo lắng vô ích?',
+   a:[{t:'Viết 1 điều lo lắng nhưng KHÔNG THỂ kiểm soát → buông',g:'d'},{t:'Viết 1 điều CÓ THỂ hành động ngay → làm trong 5 phút',g:'k'},{t:'Đặt timer 10 phút sáng mai để suy nghĩ có chủ đích',g:'o'}]},
+  {q:'Nếu chỉ được giữ 3 người trong cuộc đời — bạn chọn ai? Đã dành bao nhiêu thời gian cho họ?',
+   a:[{t:'Lên lịch gặp 1 trong 3 người đó tuần này',g:'k'},{t:'Nói "không" với 1 lời mời xã giao để dành thời gian cho 20%',g:'d'},{t:'Hỏi 1 trong 3: "Mình có thể làm gì tốt hơn cho bạn?"',g:'o'}]},
+  {q:'Bạn đang theo đuổi bao nhiêu mục tiêu? Mục tiêu nào nếu đạt sẽ khiến các mục tiêu khác dễ hơn?',
+   a:[{t:'Chọn 1 mục tiêu DUY NHẤT cho tháng này — viết ra giấy',g:'k'},{t:'Gạch bỏ 2 mục tiêu "nghe hay nhưng không quan trọng thực sự"',g:'d'},{t:'Dành 5 phút vẽ: mục tiêu nào tạo hiệu ứng domino?',g:'o'}]}
+];
+
+// ===== DECISIONS =====
+const DEC=[
+  {ctx:'2 dự án trong quý. A dễ, thoải mái. B khó, rủi ro cao nhưng nếu thành công sẽ thay đổi vị thế team.',
+   q:'Bạn chọn:',
+   o:[{t:'Chia 50/50 cho cả 2',is80:1},{t:'Ưu tiên A vì dễ thắng',is80:1},{t:'Dồn 80% cho B, giao A cho người khác hoặc làm "đủ tốt"',is80:0},{t:'Từ chối B vì rủi ro',is80:1}],
+   f20:'Dự án B là đòn bẩy. Người 20% chọn chiến trường tạo tác động lớn nhất, ủy quyền phần còn lại.',
+   f80:'Bạn chọn an toàn hoặc dàn trải — bẫy 80%. Kết quả: trung bình ở cả hai. Hãy hỏi: "Việc nào nếu làm TỐT sẽ thay đổi cục diện?"'},
+  {ctx:'Sếp giao thêm 2 dự án mới, bạn đang chưa xong dự án chính.',
+   q:'Phản ứng 80/20 của bạn:',
+   o:[{t:'Nhận hết, tăng ca — thể hiện cam kết',is80:1},{t:'Nhận nhưng hy sinh chất lượng cả 3',is80:1},{t:'Nói: "Tôi muốn dự án chính đạt kết quả tốt nhất. Có thể ưu tiên lại không?"',is80:0},{t:'Nhận cả 3, than phiền sau lưng',is80:1}],
+   f20:'Bảo vệ thời gian cho việc #1 = tư duy 20%. Sếp giỏi sẽ tôn trọng bạn vì bạn bảo vệ chất lượng.',
+   f80:'Nhận hết = 3 dự án trung bình thay vì 1 dự án xuất sắc. Bẫy "năng suất giả tạo" kinh điển.'},
+  {ctx:'Bạn bè thân hay chê bạn trước mặt người khác, nói "đùa thôi". Bạn tổn thương.',
+   q:'Hành động 80/20:',
+   o:[{t:'Bỏ qua, chỉ đùa mà',is80:1},{t:'Nói riêng: "Khi bạn nói vậy trước mặt người khác, mình tổn thương. Mình cần bạn tôn trọng mình."',is80:0},{t:'Chê lại để họ hiểu cảm giác',is80:1},{t:'Im lặng chịu vì bạn bè phải nhường',is80:1}],
+   f20:'Nói thật + nói cụ thể + nói riêng = 20% hành động tạo 80% thay đổi trong mối quan hệ.',
+   f80:'"Bỏ qua" và "im chịu" nuôi dưỡng bất mãn ngầm. Chê lại là phản ứng cảm xúc, không giải quyết gốc.'},
+  {ctx:'Bạn thất bại lớn (mất việc/chia tay/thi rớt).',
+   q:'Suy nghĩ 20% giúp phục hồi nhanh nhất:',
+   o:[{t:'"Tại sao chuyện này xảy ra với mình?"',is80:1},{t:'"Mình học được gì, và bước tiếp theo nhỏ nhất là gì?"',is80:0},{t:'"Sẽ không bao giờ để chuyện này xảy ra lại"',is80:1},{t:'"Ai cũng gặp khó khăn, mình không phải người duy nhất"',is80:1}],
+   f20:'"Học gì + bước tiếp theo" vừa rút kinh nghiệm vừa hướng tới hành động. Đây là 20% suy nghĩ.',
+   f80:'"Tại sao mình" = nạn nhân hóa. "Không bao giờ nữa" = lời hứa không chiến lược. "Ai cũng vậy" an ủi nhưng không thay đổi.'},
+  {ctx:'60 giờ/tuần, thu nhập không tăng 2 năm.',
+   q:'Bước tiếp theo:',
+   o:[{t:'Làm thêm giờ, chứng minh giá trị',is80:1},{t:'Học 3-4 khóa online nâng CV',is80:1},{t:'Phân tích: 20% công việc nào tạo 80% giá trị? Tập trung đó, đàm phán lại.',is80:0},{t:'Nhảy việc tìm lương cao hơn',is80:1}],
+   f20:'Phân tích BÊN TRONG trước khi thay đổi BÊN NGOÀI. Tập trung vào 20% giá trị cao nhất → trở thành người không thể thay thế.',
+   f80:'Thêm giờ = tăng input không tăng output. Học mà không biết tập trung = phân tán. Nhảy việc không thay đổi cách làm = lặp lại.'}
+];
+
+// ===== QUIZ =====
+const QZ=[
+  {q:'15 việc cần làm. Hoàn thành 12/15. Đây là dấu hiệu bạn đang ở:',
+   o:['80% — bận rộn nhưng có thể chưa đúng trọng tâm','20% — năng suất cao','Không xác định được','Tùy thuộc loại công việc'],
+   c:0,f:'Hoàn thành 12/15 nghe "năng suất" — nhưng nếu toàn việc thuộc 80%? Bạn vừa dành cả ngày cho sự bận rộn vô nghĩa. Năng suất thật = tác động, không phải số lượng.'},
+  {q:'Nguyên lý 80/20 khuyên bạn:',
+   o:['Làm mọi thứ nhanh hơn','Bỏ 80% đang làm','Tìm 20% tạo tác động lớn nhất rồi tập trung cực đoan','Chia đều thời gian cho mọi mục tiêu'],
+   c:2,f:'80/20 không phải "bỏ 80%" — mà là NHẬN RA 20% đang tạo kết quả, dồn thêm tài nguyên vào đó. 80% còn lại: giảm, ủy quyền, loại bỏ dần.'},
+  {q:'"Năng suất giả tạo" biểu hiện thế nào?',
+   o:['Làm xong đúng deadline','Bận lắm nhưng cuối tuần không nêu được 1 thành tựu đáng kể','Từ chối họp không cần thiết','Dành sáng cho deep work'],
+   c:1,f:'Bận ≠ hiệu quả. 100 email + 5 cuộc họp + giúp 3 người — nhưng mục tiêu #1 không tiến bước nào. Đây là sống trong 80%.'},
+  {q:'Cách tốt nhất để tăng thu nhập theo 80/20:',
+   o:['Tiết kiệm chặt hơn','Tăng số giờ','Xác định lĩnh vực tạo giá trị cao nhất và đầu tư cực đoan','Đa dạng hóa nguồn thu ngay'],
+   c:2,f:'Tiết kiệm = tư duy 80%. Tăng giờ = tuyến tính. Đa dạng sớm = phân tán. Tư duy 20%: tìm MỘT THỨ giá trị cao nhất → đầu tư sâu → rồi mới mở rộng.'},
+  {q:'Bạn có 10 mối quan hệ bạn bè. Khi khó khăn, chỉ 2 người xuất hiện. Bạn nên:',
+   o:['Cố gắng làm thân hơn với 8 người kia','Đầu tư sâu hơn vào 2 người đã chứng minh','Thất vọng và rút lui khỏi tất cả','Kiểm tra xem mình có phải bạn tốt cho 8 người chưa'],
+   c:1,f:'2/10 = 20% tạo 80% giá trị cảm xúc. Đầu tư sâu vào họ (gặp thường hơn, chia sẻ nhiều hơn) tạo hạnh phúc hơn dàn trải cho cả 10.'}
+];
+
+// ===== FLASHCARDS =====
+const FC=[
+  {fr:'Bạn thăng chức. Một số "bạn bè" xa cách hoặc mỉa mai.',
+   bk:'Đây là bộ lọc 80/20 tự nhiên. Người vui thật khi bạn thành công = 20% cần giữ. Không cần giải thích hay hạ thấp mình.',
+   pr:'20% mối quan hệ thật tự lộ diện khi bạn thay đổi vị thế.'},
+  {fr:'Bạn lặp lại suy nghĩ "mình không đủ giỏi" dù đã cố gắng nhiều.',
+   bk:'Suy nghĩ này thuộc 80% tiếng ồn. Thay so sánh ngang (với người khác) bằng so sánh dọc (với mình 1 năm trước). "Mình đang ở đâu, bước tiếp theo là gì?"',
+   pr:'So sánh với người khác = 80%. So sánh với mình ngày hôm qua = 20%.'},
+  {fr:'Bạn cảm thấy có lỗi khi nói "không", dù đang quá tải.',
+   bk:'Nói "có" với mọi người = nói "không" với bản thân. Công thức: "Mình không thể giúp lúc này, nhưng có thể [gợi ý thay thế]."',
+   pr:'Nói "không" với 80% để nói "có" trọn vẹn với 20%.'},
+  {fr:'Mỗi sáng đọc tin xấu 30 phút rồi tiêu cực cả ngày. Nhưng sợ "không biết gì".',
+   bk:'90% tin tức không ảnh hưởng đến quyết định bạn cần làm hôm nay. Thay 30 phút đọc tin bằng 10 phút đọc sách + 10 phút kế hoạch ngày.',
+   pr:'20% thông tin đúng lúc > 80% tin tức ngẫu nhiên.'},
+  {fr:'Bạn tự nhủ "khi nào có thời gian sẽ..." nhưng "khi nào" không bao giờ đến.',
+   bk:'"Khi nào" là lời hứa của 80%. 20% chỉ có "bây giờ, dù chỉ 5 phút". 5 phút hôm nay > 2 tiếng "khi nào đó".',
+   pr:'Bắt đầu dù chưa sẵn sàng = 20%. Chờ thời điểm hoàn hảo = 80%.'},
+  {fr:'Bạn muốn ai đó thay đổi nhưng họ cứ vậy dù nói nhiều lần.',
+   bk:'80% năng lượng vào việc thay đổi người khác = lãng phí. 20%: thay đổi CÁCH BẠN PHẢN ỨNG. Khi bạn thay đổi, động lực trong mối quan hệ tự điều chỉnh.',
+   pr:'Muốn thay đổi thế giới? Bắt đầu bằng thay đổi phản ứng của mình.'},
+  {fr:'Bạn cố thay đổi 10 thói quen cùng lúc. Sau 2 tuần, bỏ hết.',
+   bk:'1 thói quen "keystone" kiên trì 30 ngày > 10 thói quen 3 ngày. Chọn 1 thói quen sáng hoặc tối — nó sẽ kéo theo các thói quen khác tự nhiên.',
+   pr:'1 thói quen đúng, kiên trì = 20%. 10 thói quen nửa vời = 80%.'},
+  {fr:'5 side hustle cùng lúc, không cái nào có kết quả.',
+   bk:'5 x 20% nỗ lực = 0 đột phá. Chọn 1 — tiềm năng nhất HOẶC giỏi nhất — dồn hết 6 tháng. Không phải cùng lúc.',
+   pr:'1 mũi nhọn đâm thủng > 5 mũi tù đâm không đâu.'}
+];
+
+// ===== MISTAKES =====
+const MK=[
+  {t:'Giữ mối quan hệ độc hại vì "tình cũ"',
+   w:'Bộ não đánh giá quá cao kỷ niệm đẹp (peak-end rule) và sợ mất mát (loss aversion). Bạn nhớ 20% tốt, quên 80% tổn thương.',
+   c:'Năng lượng cạn, tự tin giảm, chấp nhận bị đối xử tệ như "bình thường". Không còn năng lượng cho mối quan hệ lành mạnh.',
+   f:'Viết 2 cột: "Tôi nhận gì" vs "Tôi mất gì". Đọc lại sau 24 giờ. Cột "mất" dài hơn = đầu tư sai chỗ.'},
+  {t:'Quan tâm sai người, bỏ quên người đúng',
+   w:'Bị thu hút bởi "mới mẻ" và "thử thách". Người luôn ở bên trở nên "bình thường" — bạn cho rằng họ sẽ luôn ở đó.',
+   c:'Người yêu thương thật dần xa cách. Bạn theo đuổi sự công nhận từ 80% không bao giờ đủ, trong khi 20% lặng lẽ rời đi.',
+   f:'Hôm nay, liên hệ 1 người bạn lâu không nói chuyện — người từng ở bên khi khó khăn. Chỉ cần: "Mình nhớ bạn, bạn khỏe không?"'},
+  {t:'Suy nghĩ tiêu cực lặp lại (Rumination)',
+   w:'Negativity bias: ghi nhớ thông tin xấu mạnh hơn tốt. 1 lời chê lấn át 10 lời khen. Càng nghĩ càng tạo "rãnh thần kinh" — dễ lặp lại.',
+   c:'Mệt mỏi mãn tính, giảm khả năng ra quyết định, nhìn mọi thứ qua lăng kính tiêu cực.',
+   f:'Kỹ thuật "đặt tên và chuyển kênh": (1) Nhận ra (2) Đặt tên: "Đây là suy nghĩ lo lắng, không phải sự thật" (3) "Mình LÀM gì được ngay bây giờ?"'},
+  {t:'Cố làm hài lòng tất cả (People-pleasing)',
+   w:'Sợ bị từ chối, sợ xung đột. Trớ trêu: càng cố làm hài lòng, càng mất bản sắc — mất luôn sự tôn trọng.',
+   c:'Kiệt sức, oán giận ngầm, mối quan hệ giả tạo, không biết mình THỰC SỰ muốn gì.',
+   f:'Tuần này, nói "không" 1 lần với việc nhỏ không quan trọng. Nếu 1 mối quan hệ đổ vỡ chỉ vì bạn nói "không" 1 lần — nó không phải 20%.'},
+  {t:'Tránh né xung đột bằng mọi giá',
+   w:'Nhầm "hòa thuận" với "không xung đột". Xung đột lành mạnh (nói thật, đặt ranh giới) là 20% cải thiện 80% chất lượng quan hệ.',
+   c:'Bất mãn tích tụ rồi bùng nổ hoặc biến thành xa cách. Người khác không biết ranh giới → tiếp tục vi phạm.',
+   f:'Phân biệt: xung đột phá hoại (thắng) vs xây dựng (hiểu nhau). Thử nói 1 điều thật: "Mình chia sẻ vì trân trọng mối quan hệ này..."'},
+  {t:'So sánh cuộc đời mình với "highlight reel" người khác',
+   w:'So sánh 100% cuộc đời mình với 20% hào nhoáng của người khác. Phép so sánh không bao giờ thắng — vì không công bằng từ đầu.',
+   c:'Cảm giác thiếu thốn mãn tính, luôn "chưa đủ", ra quyết định theo tiêu chuẩn người khác.',
+   f:'Mỗi lần so sánh, hỏi: "Mình so sánh với sự thật hay hình ảnh?" Chuyển sang so sánh dọc: viết 3 điểm tiến bộ so với 1 năm trước.'}
+];
+
+// ===== DAILY ITEMS =====
+const DY=[
+  {q:'Hôm nay bạn dành thời gian cho ai? Người đó thuộc 20% hay 80%?',a:'Gửi 1 tin nhắn cho 1 người 20% — chỉ hỏi thăm, không cần lý do.'},
+  {q:'Suy nghĩ nào chiếm đầu bạn nhất hôm nay? Nó dẫn đến hành động hay chỉ là lo lắng?',a:'Viết 1 hành động từ suy nghĩ đó. Không nghĩ ra → nó là tiếng ồn 80%, hãy buông.'},
+  {q:'Bạn có nói "có" với điều gì mà thực ra muốn nói "không"?',a:'Lần tới, thử: "Để mình suy nghĩ rồi trả lời nhé." Cho mình thời gian.'},
+  {q:'Nếu ngày hôm nay lặp lại 365 lần, bạn hài lòng với cuộc đời đó không?',a:'Chọn 1 thứ DUY NHẤT muốn thay đổi. Làm ngay sáng mai.'},
+  {q:'Mối quan hệ nào khiến bạn "diễn" nhiều nhất gần đây?',a:'Bỏ 1 lớp "diễn" nhỏ: nói 1 điều thật bạn hay giấu. Quan sát phản ứng.'},
+  {q:'Thói quen nào chiếm nhiều thời gian nhất hôm nay? Thuộc 20% hay 80%?',a:'Nếu 80%: giảm 15 phút ngày mai. Chuyển 15 phút đó cho 1 việc 20%.'},
+  {q:'Lần cuối bạn nói "cảm ơn" thật lòng với ai là khi nào?',a:'Gửi lời cảm ơn chân thành ngay bây giờ — cụ thể: "Cảm ơn bạn đã... vì điều đó giúp mình..."'},
+  {q:'Tuần này bạn nỗ lực cho bao nhiêu mục tiêu? Mục tiêu nào quan trọng nhất?',a:'Viết mục tiêu số 1. Hỏi: "15 phút sáng mai mình làm gì cho nó?"'},
+  {q:'Bạn đã cho đi điều gì hôm nay? Cho đúng người hay sai người?',a:'Chọn 1 người muốn cho nhiều hơn — lên kế hoạch gặp/gọi tuần này.'},
+  {q:'Cảm xúc mạnh nhất hôm nay DẪN bạn đi đâu hay GIỮ bạn tại chỗ?',a:'Nếu dẫn đến hành động → nghe theo. Nếu chỉ lặp lại → đặt tên, để trôi qua.'}
+];
+
+// ===== RENDER =====
+function R(){
+  document.getElementById('nv').innerHTML=TABS.map(t=>`<button class="nb${t.id===S.tab?' on':''}" onclick="go('${t.id}')">${t.l}</button>`).join('');
+  const m=document.getElementById('mn');
+  const fn={id:rId,ins:rIns,know:rKn,diag:rDg,act:rAc,train:rTr,trap:rTp,day:rDy};
+  m.innerHTML=`<div class="tp on">${fn[S.tab]()}</div>`;
+  if(S.tab==='day')bDy();if(S.tab==='know')bKn();
+}
+function go(id){S.tab=id;R();window.scrollTo({top:0,behavior:'smooth'})}
+
+// ===== TAB 1: IDENTITY =====
+function rId(){
+  const af=AFF[Math.floor(Math.random()*AFF.length)];
+  let h=`<h1 class="sh">Bạn Là Người 20% Hay 80%?</h1>
+  <p class="ss">Sự khác biệt không nằm ở năng lực — mà ở CÁCH CHỌN. Người 20% chọn ít, nhưng chọn đúng.</p><div class="sd"></div>`;
+  h+=`<div class="id-grid"><div class="id-col id-20"><h3>⚡ Người 20% — Hiệu Quả Cao</h3><ul>`;
+  I20.forEach(i=>h+=`<li><b>${i.h}</b>${i.t}</li>`);
+  h+=`</ul></div><div class="id-col id-80"><h3>✕ Người 80% — Bận Rộn Tầm Thường</h3><ul>`;
+  I80.forEach(i=>h+=`<li><b>${i.h}</b>${i.t}</li>`);
+  h+=`</ul></div></div>`;
+  h+=`<div class="aff-box"><blockquote>"${af}"</blockquote><p>— Lời tuyên bố của Người 20%</p></div>`;
+  return h;
+}
+
+// ===== TAB 2: INSIGHTS =====
+function rIns(){
+  let h=`<h1 class="sh">Human 80/20 Insights</h1><p class="ss">Nhận ra 20% suy nghĩ, cảm xúc và mối quan hệ tạo ra 80% hạnh phúc.</p><div class="sd"></div>`;
+  for(const[cat,pairs]of Object.entries(INS)){
+    h+=`<div class="ins-cat"><h4>${cat}</h4>`;
+    pairs.forEach(p=>{
+      h+=`<div class="ins-pair">
+        <div class="cd"><span class="bg-b bg-20">20% — Giữ</span><h3>${p.t20.h}</h3><p>${p.t20.t}</p></div>
+        <div class="cd"><span class="bg-b bg-80">80% — Giảm</span><h3>${p.t80.h}</h3><p>${p.t80.t}</p></div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+  return h;
+}
+
+// ===== TAB 3: KNOWLEDGE =====
+function rKn(){
+  let h=`<h1 class="sh">Tri Thức 80/20</h1><p class="ss">Ba cột trụ: Tư Duy đúng, Hành Động đúng, Đòn Bẩy đúng.</p><div class="sd"></div><div class="pls">`;
+  [{k:'thinking',h:'Tư Duy',c:'pl-h1'},{k:'action',h:'Hành Động',c:'pl-h2'},{k:'leverage',h:'Đòn Bẩy',c:'pl-h3'}].forEach(col=>{
+    h+=`<div class="pl"><div class="pl-h ${col.c}">${col.h}</div>`;
+    KN[col.k].forEach((item,i)=>{
+      h+=`<div class="ki" onclick="this.classList.toggle('op')"><h4>${item.t}<span class="ar">›</span></h4><div class="ks">${item.s}</div>
+        <div class="kd"><div class="ke"><strong>Ví dụ:</strong> ${item.e}</div><div class="kq">🎯 ${item.q}</div></div></div>`;
+    });
+    h+=`</div>`;
+  });
+  h+=`</div>`;return h;
+}
+function bKn(){}
+
+// ===== TAB 4: DIAGNOSTIC =====
+function rDg(){
+  let h=`<h1 class="sh">Chẩn Đoán 80/20</h1><p class="ss">Nhập hoạt động, mối quan hệ, mục tiêu. App phân tích đâu GIỮ, đâu BỎ, đâu TỐI ƯU.</p><div class="sd"></div>`;
+  h+=`<div class="cd">
+    <div class="dg-grp"><label class="dg-l">Công việc & hoạt động hàng ngày</label><textarea class="dg-t" id="dW" placeholder="VD: Trả lời email, họp team, viết báo cáo, nghiên cứu thị trường, gọi khách hàng..."></textarea><div class="dg-h">Liệt kê, cách nhau bằng dấu phẩy</div></div>
+    <div class="dg-grp"><label class="dg-l">Mối quan hệ quan trọng</label><textarea class="dg-t" id="dR" placeholder="VD: Sếp, mentor, vợ/chồng, bạn thân, nhóm bạn đại học, đồng nghiệp, khách hàng..."></textarea></div>
+    <div class="dg-grp"><label class="dg-l">Mục tiêu hiện tại</label><textarea class="dg-t" id="dG" placeholder="VD: Thăng chức, tăng thu nhập, học kỹ năng, khởi nghiệp, cải thiện sức khỏe..."></textarea></div>
+    <button class="bt bt-a" onclick="runDg()">⚡ Chẩn Đoán</button>
+  </div><div id="dR_out"></div>`;
+  return h;
+}
+function runDg(){
+  const ps=id=>document.getElementById(id).value.split(/[,;\n]+/).map(s=>s.trim()).filter(s=>s.length>1);
+  const w=ps('dW'),r=ps('dR'),g=ps('dG');
+  if(w.length<2&&r.length<2&&g.length<2){alert('Nhập ít nhất vài mục mỗi phần.');return}
+  const hW=/chiến lược|nghiên cứu|sáng tạo|phát triển|khách hàng|mentor|học|viết|thiết kế|phân tích|kỹ năng|dự án chính|mục tiêu|deep work/i;
+  const lW=/email|họp|báo cáo|slide|admin|lặt vặt|social|mạng xã hội|tin nhắn|sắp xếp|giấy tờ|form|follow/i;
+  const hR=/mentor|vợ|chồng|con|bạn thân|đối tác|sếp|cố vấn|gia đình|khách hàng chính/i;
+  const lR=/nhóm|quen|xã giao|đồng nghiệp cũ|hội|group|facebook/i;
+  const hG=/thăng chức|thu nhập|kỹ năng|sức khỏe|gia đình|tự do|khởi nghiệp|chuyên gia/i;
+  const lG=/giảm cân|dọn nhà|sắp xếp|đọc nhiều|học nhiều|tất cả/i;
+  function cl(items,hi,lo){const k=[],d=[],o=[];items.forEach(x=>{if(hi.test(x))k.push(x);else if(lo.test(x))d.push(x);else o.push(x)});if(!k.length&&o.length)k.push(o.shift());if(!d.length&&o.length>1)d.push(o.pop());return{k,d,o}}
+  const wR=cl(w,hW,lW),rR=cl(r,hR,lR),gR=cl(g,hG,lG);
+  if(gR.k.length>3){const ex=gR.k.splice(3);gR.o.push(...ex)}
+  function rS(title,res){
+    let s=`<div class="dg-sec"><h4>${title}</h4>`;
+    if(res.k.length){s+=`<div><span class="bg-b bg-k">GIỮ — 20%</span><div style="margin-top:8px">${res.k.map(i=>`<span class="dg-tag dg-tag-k">✓ ${i}</span>`).join('')}</div></div>`}
+    if(res.o.length){s+=`<div style="margin-top:10px"><span class="bg-b bg-o">TỐI ƯU</span><div style="margin-top:8px">${res.o.map(i=>`<span class="dg-tag dg-tag-o">${i}</span>`).join('')}</div></div>`}
+    if(res.d.length){s+=`<div style="margin-top:10px"><span class="bg-b bg-d">BỎ / GIẢM — 80%</span><div style="margin-top:8px">${res.d.map(i=>`<span class="dg-tag dg-tag-d">${i}</span>`).join('')}</div></div>`}
+    return s+`</div>`;
+  }
+  document.getElementById('dR_out').innerHTML=`<div class="cd" style="border-left:3px solid var(--accent);margin-top:20px;animation:fi .3s">
+    <h3 style="margin-bottom:16px">🎯 Kết Quả Chẩn Đoán</h3>
+    ${rS('Công Việc',wR)}<hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+    ${rS('Mối Quan Hệ',rR)}<hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+    ${rS('Mục Tiêu',gR)}
+    <div style="background:var(--accent-bg);padding:14px;border-radius:var(--rs);margin-top:14px;border:1px solid rgba(226,165,48,.08)">
+      <p style="font-size:.86rem;line-height:1.7"><strong style="color:var(--accent)">Nguyên tắc:</strong> Dồn 80% năng lượng vào <span class="bg-b bg-k">GIỮ</span>. Ủy quyền / tự động hóa <span class="bg-b bg-o">TỐI ƯU</span>. Loại bỏ dần <span class="bg-b bg-d">BỎ</span>.</p>
+    </div></div>`;
+}
+
+// ===== TAB 5: ACTIONS =====
+function rAc(){
+  const total=QW.length+SN.length+REFS.reduce((s,r)=>s+r.a.length,0);
+  const done=Object.keys(S.acts).filter(k=>S.acts[k]).length;
+  const pct=total?Math.round(done/total*100):0;
+  let h=`<h1 class="sh">Hành Động & Suy Ngẫm</h1><p class="ss">Quick Wins ≤5 phút, việc cần dừng ngay, và câu hỏi tự phản tư.</p><div class="sd"></div>`;
+  h+=`<div class="prg"><div class="prg-bar"><div class="prg-fill" style="width:${pct}%"></div></div><div class="prg-txt">${done}/${total} (${pct}%)</div></div>`;
+  h+=`<div class="act-g"><div class="act-col"><h3><span style="color:var(--accent)">⚡ Quick Wins</span></h3>`;
+  QW.forEach((a,i)=>{const k='q'+i,d=S.acts[k];h+=`<div class="ai${d?' dn':''}" onclick="tA('${k}')"><div class="ac">${d?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>':''}</div><div><div class="at">${a.t}</div><div class="atm">${a.m}</div></div></div>`});
+  h+=`</div><div class="act-col"><h3><span style="color:var(--red)">✕ Dừng Ngay</span></h3>`;
+  SN.forEach((a,i)=>{const k='s'+i,d=S.acts[k];h+=`<div class="ai${d?' dn':''}" onclick="tA('${k}')"><div class="ac">${d?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>':''}</div><div class="at">${a.t}</div></div>`});
+  h+=`</div></div>`;
+  // Reflections
+  h+=`<h3 style="margin-top:28px;margin-bottom:16px;font-size:1rem;font-weight:700">🪞 Suy Ngẫm & Hành Động Sâu</h3>`;
+  REFS.forEach((r,ri)=>{
+    h+=`<div class="cd"><div class="rf-q">${r.q}</div>`;
+    r.a.forEach((a,ai)=>{
+      const k=`r${ri}${ai}`,d=S.acts[k];
+      const gc={k:'tg-k',d:'tg-d',o:'tg-o'}[a.g];
+      const gl={k:'Giữ',d:'Bỏ',o:'Cải thiện'}[a.g];
+      h+=`<div class="rf-act"><div class="ac" style="cursor:pointer;${d?'background:var(--green);border-color:var(--green)':''}" onclick="tA('${k}');event.stopPropagation()">${d?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>':''}</div><div class="at">${a.t} <span class="tg ${gc}">${gl}</span></div></div>`;
+    });
+    h+=`</div>`;
+  });
+  h+=`<div style="text-align:center;margin-top:20px"><button class="bt bt-d" onclick="S.acts={};sv('acts',{});R()">Làm mới</button></div>`;
+  return h;
+}
+function tA(k){S.acts[k]=!S.acts[k];sv('acts',S.acts);R()}
+
+// ===== TAB 6: TRAINING =====
+function rTr(){
+  let h=`<h1 class="sh">Luyện Tập Tư Duy</h1><p class="ss">Rèn phản xạ ra quyết định theo 80/20.</p><div class="sd"></div>`;
+  h+=`<div class="tt"><button class="ttb${S.tSub==='dec'?' on':''}" onclick="tG('dec')">Quyết Định</button><button class="ttb${S.tSub==='qz'?' on':''}" onclick="tG('qz')">Trắc Nghiệm</button><button class="ttb${S.tSub==='fc'?' on':''}" onclick="tG('fc')">Flashcards</button></div>`;
+  if(S.tSub==='dec')h+=rDc();else if(S.tSub==='qz')h+=rQz();else h+=rFc();
+  return h;
+}
+function tG(s){S.tSub=s;S.dA=false;S.qA=false;S.fF=false;R()}
+
+// Decision
+function rDc(){
+  const d=DEC[S.dI];
+  let h=`<div class="ds-box"><div style="font-size:.75rem;color:var(--text3);margin-bottom:8px">Tình huống ${S.dI+1}/${DEC.length}</div>
+    <div class="ds-ctx">${d.ctx}</div><div class="ds-q">${d.q}</div><div>`;
+  d.o.forEach((o,i)=>{
+    let c='ds-o';if(S.dA){if(!o.is80)c+=' c20 hl';else if(S.dC===i)c+=' c80'}
+    h+=`<button class="${c}" ${S.dA?'disabled':''} onclick="dAn(${i})">${o.t}</button>`;
+  });
+  h+=`</div>`;
+  if(S.dA){const is20=!d.o[S.dC].is80;h+=`<div class="ds-fb ${is20?'ds-fb20':'ds-fb80'}"><h4>${is20?'✦ Tư duy 20% — Đúng!':'⚠ Tư duy 80% — Cần điều chỉnh'}</h4><p style="color:var(--text2)">${is20?d.f20:d.f80}</p></div>`}
+  h+=`<div class="ds-nav">${S.dI>0?'<button class="bt bt-d bt-s" onclick="dNv(-1)">← Trước</button>':''}${S.dA&&S.dI<DEC.length-1?'<button class="bt bt-a bt-s" onclick="dNv(1)">Tiếp →</button>':''}</div></div>`;
+  return h;
+}
+function dAn(i){if(S.dA)return;S.dC=i;S.dA=true;R()}
+function dNv(d){S.dI+=d;S.dA=false;R()}
+
+// Quiz
+function rQz(){
+  const q=QZ[S.qI];
+  let h=`<div class="ds-box"><div style="font-size:.75rem;color:var(--text3);margin-bottom:8px">Câu ${S.qI+1}/${QZ.length}</div><div class="ds-q">${q.q}</div>`;
+  q.o.forEach((o,i)=>{
+    let c='qo';if(S.qA){if(i===q.c)c+=' qc';else if(S.qC===i)c+=' qw'}
+    h+=`<button class="${c}" ${S.qA?'disabled':''} onclick="qAn(${i})">${o}</button>`;
+  });
+  if(S.qA)h+=`<div class="qfb" style="background:${S.qC===q.c?'var(--green-bg)':'var(--red-bg)'};border-left:3px solid ${S.qC===q.c?'var(--green)':'var(--red)'}"><p style="color:var(--text2)">${q.f}</p></div>`;
+  h+=`<div class="ds-nav" style="margin-top:12px">${S.qI>0?'<button class="bt bt-d bt-s" onclick="qNv(-1)">← Trước</button>':''}${S.qA&&S.qI<QZ.length-1?'<button class="bt bt-a bt-s" onclick="qNv(1)">Tiếp →</button>':''}</div></div>`;
+  return h;
+}
+function qAn(i){if(S.qA)return;S.qC=i;S.qA=true;R()}
+function qNv(d){S.qI+=d;S.qA=false;R()}
+
+// Flashcards
+function rFc(){
+  const f=FC[S.fI];
+  let h=`<div class="fcb${S.fF?' fl':''}" onclick="S.fF=!S.fF;R()"><div class="fci">
+    <div class="fcf fcfr"><div class="fcl">Tình huống</div><p>${f.fr}</p></div>
+    <div class="fcf fcbk"><div class="fcl">Phản ứng 80/20</div><p>${f.bk}</p><div class="fcp">✦ ${f.pr}</div></div>
+  </div></div><div class="fc-ht">Nhấn để lật thẻ</div>
+  <div class="fc-nav"><button class="bt bt-d bt-s" onclick="fNv(-1)" ${S.fI===0?'disabled':''}>←</button><span class="fc-ct">${S.fI+1} / ${FC.length}</span><button class="bt bt-d bt-s" onclick="fNv(1)" ${S.fI===FC.length-1?'disabled':''}>→</button></div>`;
+  return h;
+}
+function fNv(d){S.fI+=d;S.fF=false;R()}
+
+// ===== TAB 7: TRAPS =====
+function rTp(){
+  let h=`<h1 class="sh">Bẫy Tâm Lý & Sai Lầm 80%</h1><p class="ss">Những sai lầm giữ bạn kẹt trong 80% mà không nhận ra.</p><div class="sd"></div>`;
+  MK.forEach(m=>{
+    h+=`<div class="cd mk"><h3>⚠ ${m.t}</h3>
+      <div class="mk-s"><h4 class="mw">Vì sao sai?</h4><p>${m.w}</p></div>
+      <div class="mk-s"><h4 class="mc">Hậu quả</h4><p>${m.c}</p></div>
+      <div class="mk-s"><h4 class="mf">Cách sửa (hành động 20%)</h4><p>${m.f}</p></div>
+    </div>`;
+  });
+  return h;
+}
+
+// ===== TAB 8: DAILY =====
+function rDy(){
+  const td=new Date(),ds=td.toISOString().split('T')[0];
+  const dd=td.toLocaleDateString('vi-VN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const doy=Math.floor((td-new Date(td.getFullYear(),0,0))/(864e5));
+  const di=DY[doy%DY.length];
+  // Streak
+  const yd=new Date(td);yd.setDate(yd.getDate()-1);const ys=yd.toISOString().split('T')[0];
+  if(S.strk.d!==ds){if(S.strk.d===ys||!S.strk.d){S.strk.c++;S.strk.d=ds}else{S.strk={c:1,d:ds}}sv('strk',S.strk)}
+  const sv_d=S.daily[ds]||{f:'',r:['','',''],j:''};
+  let h=`<div class="dy-hero"><div class="dy-date">${dd}</div><h2>Ngày Hôm Nay Của Người 20%</h2><p>Ít hơn. Đúng hơn. Tác động lớn hơn.</p></div>`;
+  h+=`<div class="strk"><span class="strk-n">${S.strk.c}</span><span class="strk-l">ngày liên tiếp tập trung</span></div>`;
+  // Daily question
+  h+=`<div class="dy-cd"><h4>🪞 Suy ngẫm hôm nay</h4><div class="dy-q">"${di.q}"</div><div style="background:var(--green-bg);padding:12px;border-radius:var(--rs);border:1px solid rgba(78,200,122,.1)"><div style="font-size:.75rem;font-weight:700;color:var(--green);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">🎯 Hành động ≤5 phút</div><p style="font-size:.86rem;color:var(--text2)">${di.a}</p></div></div>`;
+  // Focus
+  h+=`<div class="dy-cd"><h4>🎯 1 việc quan trọng nhất hôm nay</h4><p style="font-size:.78rem;color:var(--text3);margin-bottom:8px">Nếu CHỈ LÀM ĐƯỢC 1 VIỆC và mọi thứ khác không xong — việc đó là gì?</p><input class="dy-in" id="dyF" placeholder="Viết 1 việc duy nhất..." value="${(sv_d.f||'').replace(/"/g,'&quot;')}"></div>`;
+  // Refuse
+  h+=`<div class="dy-cd"><h4 style="color:var(--red)">✕ 3 việc từ chối hôm nay</h4><p style="font-size:.78rem;color:var(--text3);margin-bottom:8px">Nói "không" là hành động mạnh nhất của Người 20%.</p><ul class="rf-list">`;
+  for(let i=0;i<3;i++)h+=`<li class="rf-li"><span class="rf-n">${i+1}</span><input class="rf-in" id="dyR${i}" placeholder="Tôi sẽ không..." value="${((sv_d.r||[])[i]||'').replace(/"/g,'&quot;')}"></li>`;
+  h+=`</ul></div>`;
+  // Journal
+  h+=`<div class="dy-cd"><h4>✏ Nhật ký</h4><p style="font-size:.78rem;color:var(--text3);margin-bottom:8px">Viết vài dòng — không ai đọc ngoài bạn.</p><textarea class="jn" id="dyJ" placeholder="Hôm nay mình nhận ra...">${sv_d.j||''}</textarea></div>`;
+  h+=`<div style="text-align:center"><button class="bt bt-a" onclick="svDy()">Lưu lại</button></div><div class="sv-msg" id="svM">✓ Đã lưu</div>`;
+  h+=`<div class="dy-vd"><p>"Hôm nay bạn đang sống như Người 20% hay Người 80%?"</p></div>`;
+  // Past
+  const pk=Object.keys(S.daily).filter(d=>d!==ds&&(S.daily[d].f||S.daily[d].j)).sort().reverse().slice(0,5);
+  if(pk.length){
+    h+=`<div style="margin-top:24px"><h4 style="font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:12px">Những ngày trước</h4>`;
+    pk.forEach(d=>{
+      const e=S.daily[d];const dt=new Date(d+'T00:00:00').toLocaleDateString('vi-VN',{weekday:'short',day:'numeric',month:'short'});
+      h+=`<div class="pe"><div class="pe-d">${dt}</div>`;
+      if(e.f)h+=`<div class="pe-t" style="font-weight:600">🎯 ${e.f}</div>`;
+      if(e.r&&e.r.filter(x=>x).length)h+=`<div class="pe-t" style="color:var(--text3)">✕ Từ chối: ${e.r.filter(x=>x).join(' • ')}</div>`;
+      if(e.j)h+=`<div class="pe-t" style="margin-top:4px">${e.j}</div>`;
+      h+=`</div>`;
+    });
+    h+=`</div>`;
+  }
+  return h;
+}
+function svDy(){
+  const ds=new Date().toISOString().split('T')[0];
+  S.daily[ds]={f:document.getElementById('dyF').value,r:[0,1,2].map(i=>document.getElementById('dyR'+i).value),j:document.getElementById('dyJ').value};
+  sv('daily',S.daily);
+  const m=document.getElementById('svM');m.classList.add('sh');setTimeout(()=>m.classList.remove('sh'),1500);
+}
+function bDy(){
+  ['dyF','dyR0','dyR1','dyR2','dyJ'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{clearTimeout(el._t);el._t=setTimeout(svDy,800)})
+  });
+}
+
+// ===== INIT =====
+R();
+</script>
+</body>
+</html>
